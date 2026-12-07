@@ -1,0 +1,24 @@
+[project]
+name = "mufordito"
+version = "0.1.0"
+description = "Regények, sci-fi és felnőtt fikció műfordítása LLM-mel, OpenRouteren keresztül"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.40",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+mufordito = "mufordito.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]

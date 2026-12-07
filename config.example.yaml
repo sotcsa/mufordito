@@ -1,0 +1,38 @@
+# mufordito konfiguráció – másold config.yaml néven és szabd testre.
+
+# --- Modellek (OpenRouter slugok: https://openrouter.ai/models) ---
+model: anthropic/claude-sonnet-5.5
+# Ha a fő modell megtagadja a fordítást (pl. explicit jelenet) vagy hibázik,
+# sorban ezekkel próbálkozik.
+fallback_models:
+  - deepseek/deepseek-chat
+# Glosszárium-kinyeréshez elég egy olcsóbb modell (üresen hagyva = model)
+glossary_model: null
+
+# --- Nyelvek és stílus ---
+source_lang: angol
+target_lang: magyar
+target_lang_code: hu           # az EPUB metaadataiba kerül
+genre: sci-fi regény          # pl. "fantasy", "erotikus romantikus regény", "thriller"
+style_notes: |
+  - Irodalmi, gördülékeny magyar próza; ne tükörfordítás.
+  - A párbeszédeket magyar tipográfiával írd (gondolatjel, nem idézőjel).
+  - A karakterek beszédstílusát (szleng, régies, gépies) őrizd meg.
+  - Tegeződés/magázódás: a kapcsolatnak megfelelően, következetesen.
+# Felnőtt tartalom: a szöveget hűen, cenzúra és tompítás nélkül fordítsa.
+adult_content: true
+
+# --- Generálás ---
+temperature: 0.4
+max_tokens: 8000
+# Második, lektori kör (forrás + nyers fordítás → csiszolt változat). ~2x költség.
+review_pass: false
+
+# --- Darabolás és kontextus ---
+max_chunk_chars: 6000        # ennyi forráskarakter megy egy kérésbe
+context_paragraphs: 4        # ennyi előző bekezdés (forrás+fordítás) kontextusnak
+max_retries: 4
+workers: 3                   # párhuzamosan fordított fejezetek száma
+request_timeout: 300
+
+glossary_path: glossary.yaml

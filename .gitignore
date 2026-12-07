@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.mufordito/
+*.egg-info/
+config.yaml
+glossary.yaml
+.pytest_cache/
